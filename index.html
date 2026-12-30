@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#183889">
+<title>My Virtual Life • Daily Routine Simulator</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='gold' stroke='%23173575' d='M16 1l5 10 10 1-7 8 1 11-9-5-9 5 1-11-7-8 10-1z'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/heroes.webp" as="image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+<section id="home" class="page">
+<img id="heroes" src="assets/heroes.webp" alt="Mia and Max" draggable="false">
+<div class="start">
+<h1 aria-label="My Virtual Life">
+<svg id="logo" viewBox="0 0 610 335" aria-hidden="true">
+<defs>
+<linearGradient id="milk" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".58" stop-color="#fff"/><stop offset="1" stop-color="#b9eaff"/></linearGradient>
+<linearGradient id="lemon" x2="0" y2="1"><stop stop-color="#fff9ac"/><stop offset=".38" stop-color="#ffe948"/><stop offset="1" stop-color="#ffac10"/></linearGradient>
+<linearGradient id="peach" x2="0" y2="1"><stop stop-color="#ffa864"/><stop offset=".45" stop-color="#ff7553"/><stop offset="1" stop-color="#ed4350"/></linearGradient>
+<g id="letters" text-anchor="middle" stroke-linejoin="round" paint-order="stroke">
+<text x="281" y="89" font-size="97" transform="rotate(-6 281 89)" textLength="149" lengthAdjust="spacingAndGlyphs" fill="url(#peach)">MY</text>
+<text x="302" y="185" font-size="149" textLength="534" lengthAdjust="spacingAndGlyphs" fill="url(#milk)">VIRTUAL</text>
+<text x="301" y="304" font-size="181" textLength="323" lengthAdjust="spacingAndGlyphs" fill="url(#lemon)">LIFE</text>
+</g>
+<path id="shine" d="M0 -31 Q3 -4 23 0 Q4 3 0 31 Q-3 3 -23 0 Q-3 -4 0 -31Z"/>
+</defs>
+<g transform="skewX(-5) translate(16 0)">
+<use href="#letters" stroke="#fff" stroke-width="33" y="7"/>
+<use href="#letters" stroke="#102572" stroke-width="26" y="9"/>
+<use href="#letters" stroke="#1867cc" stroke-width="22" y="2"/>
+<use href="#letters" stroke="#12377f" stroke-width="13" y="5"/>
+<use href="#letters" stroke="#11337f" stroke-width="9"/>
+</g>
+<g fill="white"><use href="#shine" transform="translate(137 57) scale(.8)"/><use href="#shine" transform="translate(479 275) scale(.78)"/><use href="#shine" transform="translate(541 232) scale(.43)"/><use href="#shine" transform="translate(93 257) scale(.42)"/></g>
+<g transform="translate(419 53) rotate(12)" stroke-linejoin="round">
+<path id="titleStar" d="M0 -36 11 -12 37 -9 18 10 23 36 0 23 -24 36 -20 9 -38 -9 -12 -12Z" stroke="#fff" stroke-width="13"/>
+<use href="#titleStar" fill="url(#lemon)" stroke="#153c92" stroke-width="7"/>
+<path d="M-5 -14 -2 -22M-23 -5 -14 -6" stroke="white" stroke-width="4" stroke-linecap="round"/>
+</g>
+</svg></h1>
+<nav id="menu" aria-label="Main menu"></nav>
+</div>
+</section>
+<section class="page setup" id="create" hidden>
+<div class="panel designer">
+<header><button class="round" data-do="menu" title="Main menu" data-icon="back"></button><h2>Choose your character</h2></header>
+<div class="builder">
+<div id="studio"><div class="turns"><button class="round" title="Turn left" data-icon="back" data-do="left"></button><button class="round" title="Turn right" data-icon="next" data-do="right"></button></div></div>
+<div class="form"><div id="gender" class="row"></div>
+<label for="playerName">Name</label><input id="playerName" maxlength="18" placeholder="Your name" autocomplete="off">
+<label>Hair colour</label><div class="row" id="hair"></div>
+<label>Everyday outfit</label><div class="row" id="clothes"></div>
+<button data-do="modes" class="gel green">Let's Play! <i data-icon="next"></i></button>
+</div>
+</div>
+</div>
+</section>
+<section class="page setup" id="modes" hidden>
+<div class="panel modePanel">
+<header><button class="round" data-do="create" title="Character selection" data-icon="back"></button><h2>Choose your day</h2></header>
+<div class="modeBtns">
+<button data-do="free"><i data-icon="sun"></i><strong>Free Play</strong><span>Live your own day!</span></button>
+<button data-do="missions"><i data-icon="star"></i><strong>Daily Missions</strong><span>Follow the instructions and complete your daily routine!</span></button>
+</div>
+<div id="difficulty"></div>
+</div>
+</section>
+<section id="game" class="page" hidden>
+<div id="top">
+<div id="timebar" class="hud">
+<div class="clock"><i id="sky" data-icon="sun"></i><div><b id="time"></b><small id="part"></small></div></div>
+<div id="controls" class="row"></div>
+</div>
+<div id="mission" class="hud"></div>
+<div class="row tools hud" id="tools"></div>
+</div>
+<nav id="places" aria-label="Camera views"></nav>
+<div id="viewport"><canvas id="scene" aria-label="3D house. Select an object or use the Rooms button."></canvas>
+<button id="schoolSign" data-do="door" hidden>School ↗</button>
+<div id="camera"></div>
+<div id="balloon" hidden></div>
+<div id="reward" hidden></div>
+<div id="school" hidden></div>
+<div id="tooltip" hidden></div>
+<div id="context" hidden></div>
+</div>
+<div id="bottom">
+<button id="who" data-do="player" title="Find my character"><canvas id="portrait" width="144" height="144"></canvas><div><strong id="whoName"></strong><small id="mood"></small></div></button>
+<div id="meters"></div>
+<button id="diaryBtn" class="gel" data-do="diary"><i data-icon="book"></i>My Daily Diary</button>
+</div>
+</section>
+</main>
+<dialog id="dialog" class="panel"></dialog>
+<div id="status" role="status" hidden></div>
+<script src="assets/three.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/plan.js"></script>
+<script src="js/scenery.js"></script>
+<script src="js/models.js"></script>
+<script src="js/character-art.js"></script>
+<script src="js/actor.js"></script>
+<script src="js/routines.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/clips.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/game.js"></script>
+</body></html>
